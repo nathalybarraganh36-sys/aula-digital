@@ -1,0 +1,3 @@
+import Link from "next/link";
+import {levels} from "@/lib/courses";
+export default function Levels(){return <main className="container section"><h1>Niveles educativos</h1><p className="muted">Selecciona el nivel y curso que deseas explorar.</p><div className="grid">{levels.map(l=><article className="card" key={l.name}><h3>{l.name}</h3><ul>{l.courses.map(c=><li key={c}><Link href={"/cursos?curso="+encodeURIComponent(c)}>{c} →</Link></li>)}</ul></article>)}</div></main>}
